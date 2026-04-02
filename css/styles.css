@@ -468,6 +468,16 @@ ul {
 #story {
   padding: 120px 5%;
   background: var(--black-secondary);
+  position: relative;
+}
+#story::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139,92,246,0.15), transparent);
 }
 
 .story-grid {
@@ -598,6 +608,16 @@ ul {
 #engineering {
   padding: 120px 5%;
   background: var(--black-secondary);
+  position: relative;
+}
+#engineering::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139,92,246,0.15), transparent);
 }
 
 .timeline-wrap {
@@ -741,6 +761,22 @@ ul {
   padding: 36px 24px;
   text-align: center;
   cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.member-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--purple-deep), var(--purple-bright));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.member-card:hover::before {
+  transform: scaleX(1);
 }
 .member-card:hover {
   background: rgba(75,0,130,0.15) !important;
@@ -828,6 +864,16 @@ ul {
 #sponsors {
   padding: 120px 5%;
   background: var(--black-secondary);
+  position: relative;
+}
+#sponsors::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139,92,246,0.15), transparent);
 }
 
 .partner-grid {
@@ -839,9 +885,24 @@ ul {
   margin-bottom: 0;
 }
 .partner-card {
-  padding: 28px 40px;
+  padding: 32px 40px;
   text-align: center;
   min-width: 210px;
+  position: relative;
+}
+.partner-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--purple-bright), transparent);
+  transition: width 0.4s ease;
+}
+.partner-card:hover::after {
+  width: 80%;
 }
 .partner-name {
   font-family: 'Bebas Neue', 'Impact', sans-serif;
@@ -866,11 +927,16 @@ ul {
   background: rgba(75,0,130,0.08);
   border: 1px solid var(--purple-border);
   border-radius: 8px;
-  padding: 36px;
+  padding: 40px;
   margin: 60px 0;
   display: flex;
   align-items: flex-start;
   gap: 28px;
+  transition: var(--transition-base);
+}
+.koenigsegg-box:hover {
+  border-color: var(--purple-hover);
+  box-shadow: 0 12px 48px rgba(75,0,130,0.18);
 }
 .k-icon {
   width: 52px;
@@ -901,12 +967,16 @@ ul {
 .k-body strong { color: rgba(255,255,255,0.85); }
 
 /* ─── SPONSOR TIERS ─── */
-.tier-section { margin-top: 20px; }
+.tier-section {
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(75,0,130,0.2);
+}
 
 .tier-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 24px;
 }
 
 .tier-card {
@@ -922,6 +992,10 @@ ul {
   background: rgba(75,0,130,0.18);
   border: 1px solid rgba(75,0,130,0.55);
   box-shadow: 0 0 60px rgba(75,0,130,0.25);
+  border-top: 2px solid #FFD700;
+}
+.tier-card--featured:hover {
+  box-shadow: 0 0 80px rgba(75,0,130,0.35), 0 20px 60px rgba(75,0,130,0.2);
 }
 .tier-card--standard {
   background: rgba(255,255,255,0.018);
@@ -1099,7 +1173,7 @@ ul {
   .v37-grid { grid-template-columns: 1fr; gap: 48px; }
   .story-grid { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: repeat(2, 1fr); }
-  .tier-grid { grid-template-columns: 1fr; }
+  .tier-grid { grid-template-columns: repeat(2, 1fr); }
   .crisis-grid { grid-template-columns: 1fr; }
 }
 
